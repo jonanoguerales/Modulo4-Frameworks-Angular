@@ -1,0 +1,13 @@
+@if (!authService.isLogged()) {
+  <app-header-public />
+  <app-menu-public />
+} @else {
+  <app-header-private />
+  <app-menu-private />
+}
+
+<main>
+  <router-outlet />
+</main>
+
+<app-footer />

@@ -1,0 +1,80 @@
+<div class="login-page">
+  <mat-card class="login-card">
+    <mat-card-header class="login-header">
+      <mat-icon mat-card-avatar class="login-avatar">account_circle</mat-icon>
+      <mat-card-title>Iniciar sesión</mat-card-title>
+      <mat-card-subtitle>Introduce tus credenciales para acceder</mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content>
+      <form #loginForm="ngForm" (ngSubmit)="onSubmit()" class="login-form">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Username</mat-label>
+          <mat-icon matPrefix>email</mat-icon>
+          <input
+            matInput
+            name="username"
+            type="email"
+            [(ngModel)]="username"
+            required
+            email
+            placeholder="master@lemoncode.net"
+            #usernameField="ngModel"
+          />
+          @if (usernameField.invalid && usernameField.touched) {
+            @if (usernameField.errors?.['required']) {
+              <mat-error>El username es obligatorio</mat-error>
+            }
+            @if (usernameField.errors?.['email']) {
+              <mat-error>El username debe ser un email válido</mat-error>
+            }
+          }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Password</mat-label>
+          <mat-icon matPrefix>lock</mat-icon>
+          <input
+            matInput
+            name="password"
+            type="password"
+            [(ngModel)]="password"
+            required
+            minlength="8"
+            placeholder="Mínimo 8 caracteres"
+            #passwordField="ngModel"
+          />
+          @if (passwordField.invalid && passwordField.touched) {
+            @if (passwordField.errors?.['required']) {
+              <mat-error>La contraseña es obligatoria</mat-error>
+            }
+            @if (passwordField.errors?.['minlength']) {
+              <mat-error>
+                La contraseña debe tener
+                {{ passwordField.errors?.['minlength'].requiredLength }} caracteres mínimo.
+                Tiene solamente {{ passwordField.errors?.['minlength'].actualLength }}
+              </mat-error>
+            }
+          }
+        </mat-form-field>
+
+        @if (loginError) {
+          <div class="login-error">
+            <mat-icon>error_outline</mat-icon>
+            <span>Credenciales incorrectas</span>
+          </div>
+        }
+
+        <button
+          mat-raised-button
+          color="primary"
+          type="submit"
+          class="submit-btn"
+          [disabled]="loginForm.invalid"
+        >
+          Entrar
+        </button>
+      </form>
+    </mat-card-content>
+  </mat-card>
+</div>
